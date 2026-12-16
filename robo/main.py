@@ -1,6 +1,7 @@
 import sys
 from config import carregar_config
 from modules.lote import cmd_lote
+from modules.faturas import cmd_faturas
 
 SEGREDOS = ["SENHA", "TOKEN", "USUARIO", "KEY"]
 
@@ -32,6 +33,8 @@ def menu():
             cmd_config()
         elif opcao == "lote":
             cmd_lote(cfg)
+        elif opcao == "faturas":
+            cmd_faturas(cfg)
         else:
             print("Opção inválida, tente novamente.")
 
@@ -39,6 +42,7 @@ def menu():
 COMANDOS = {
     "config": lambda cfg: cmd_config(),
     "lote": lambda cfg: cmd_lote(cfg),
+    "faturas": lambda cfg: cmd_faturas(cfg),
 }
 
 if __name__ == "__main__":

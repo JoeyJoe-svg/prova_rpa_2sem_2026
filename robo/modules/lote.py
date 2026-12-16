@@ -78,7 +78,7 @@ def carregar_fornecedores() -> dict:
         df = pd.read_excel(CAMINHO_FORNECEDORES, dtype=str)
         resultado = {}
         for _, row in df.iterrows():
-            cnpj_limpo = "".join(c for c in str(row.get("cnpj", "")) if c.isdigit())
+            cnpj_limpo = "".join(c for c in str(row.get("documento", "")) if c.isdigit())
             if len(cnpj_limpo) == 14:
                 resultado[cnpj_limpo] = {
                     "razao_social": str(row.get("razao_social", "")),
