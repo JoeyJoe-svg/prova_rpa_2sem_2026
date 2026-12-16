@@ -1,0 +1,54 @@
+import sys
+from config import carregar_config
+from modules.lote import cmd_lote
+
+SEGREDOS = ["SENHA", "TOKEN", "USUARIO", "KEY"]
+
+
+def cmd_config():
+    cfg = carregar_config()
+    print("\n--- Configuração carregada ---")
+    for chave, valor in cfg.items():
+        mascara = any(s in chave for s in SEGREDOS)
+        valor_exibido = "****" if mascara else valor
+        print(f"  {chave} = {valor_exibido}  {type(valor)}")
+    print()
+
+
+def menu():
+    while True:
+        print("\n=== RoboContaFacil ===")
+        print("  config   - mostra configuração")
+        print("  lote     - processa os lotes de pagamento")
+        print("  0        - sair")
+        opcao = input("Escolha: ").strip().lower()
+
+        cfg = carregar_config()
+
+        if opcao == "0":
+            print("Saindo...")
+            break
+        elif opcao == "config":
+            cmd_config()
+        elif opcao == "lote":
+            cmd_lote(cfg)
+        else:
+            print("Opção inválida, tente novamente.")
+
+
+COMANDOS = {
+    "config": lambda cfg: cmd_config(),
+    "lote": lambda cfg: cmd_lote(cfg),
+}
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        comando = sys.argv[1].lower()
+        if comando in COMANDOS:
+            cfg = carregar_config()
+            COMANDOS[comando](cfg)
+        else:
+            print(f"Comando '{comando}' ainda não implementado.")
+            sys.exit(1)
+    else:
+        menu()
