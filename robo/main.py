@@ -6,6 +6,7 @@ from modules.catalogo import cmd_catalogo
 from modules.portal import cmd_portal
 from modules.erp import cmd_erp
 from modules.email_sender import cmd_email
+from modules.desktop import cmd_desktop
 
 SEGREDOS = ["SENHA", "TOKEN", "USUARIO", "KEY"]
 
@@ -47,6 +48,8 @@ def menu():
             cmd_erp(cfg)
         elif opcao == "email":
             cmd_email(cfg)
+        elif opcao == "desktop":
+            cmd_desktop(cfg)
         else:
             print("Opção inválida, tente novamente.")
 
@@ -59,6 +62,7 @@ COMANDOS = {
     "portal": lambda cfg: cmd_portal(cfg),
     "erp": lambda cfg: cmd_erp(cfg),
     "email": lambda cfg: cmd_email(cfg),
+    "desktop": lambda cfg: cmd_desktop(cfg),
 }
 
 if __name__ == "__main__":
