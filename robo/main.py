@@ -4,6 +4,7 @@ from modules.lote import cmd_lote
 from modules.faturas import cmd_faturas
 from modules.catalogo import cmd_catalogo
 from modules.portal import cmd_portal
+from modules.erp import cmd_erp
 
 SEGREDOS = ["SENHA", "TOKEN", "USUARIO", "KEY"]
 
@@ -41,6 +42,8 @@ def menu():
             cmd_catalogo(cfg)
         elif opcao == "portal":
             cmd_portal(cfg)
+        elif opcao == "erp":
+            cmd_erp(cfg)
         else:
             print("Opção inválida, tente novamente.")
 
@@ -51,6 +54,7 @@ COMANDOS = {
     "faturas": lambda cfg: cmd_faturas(cfg),
     "catalogo": lambda cfg: cmd_catalogo(cfg),
     "portal": lambda cfg: cmd_portal(cfg),
+    "erp": lambda cfg: cmd_erp(cfg),
 }
 
 if __name__ == "__main__":
